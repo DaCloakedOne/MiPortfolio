@@ -1,1182 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Muddassir Iqbal</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    h1, h2, h3, h4, h5, h6 {
-      font-family: 'Inter', sans-serif;
-    }
-  </style>
-
-
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
-
-<style>
-  body {
-    font-family: 'Roboto', sans-serif;
-  }
-</style>
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muddassir Iqbal</title>
+<meta name="description" content="I am Muddassir Iqbal, architect, designer and storyteller. Ride through my selected works and my journey from SPA Delhi to IIT Bombay and beyond.">
+<meta property="og:title" content="Muddassir Iqbal, Architect, Designer & Storyteller">
+<meta property="og:description" content="Ride a mountain road through my selected works and my journey.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muddassiriqbal.com/">
+<meta property="og:image" content="https://muddassiriqbal.com/assets/ride/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3b7a4">
+<link rel="canonical" href="https://muddassiriqbal.com/">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/ride/fonts/heros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ride/ride.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
 </head>
+<body>
+<a class="skip" href="#portfolio">Skip to selected works</a>
+<canvas id="view" aria-hidden="true"></canvas>
 
-<body class="index-page">
+<header id="bar">
+  <a class="name" href="#hero">Muddassir Iqbal</a>
+  <nav aria-label="Main">
+    <a href="#portfolio">Works</a>
+    <a href="#resume">Mi Journey</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <header id="header" class="header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
+<!-- Everything the ride shows is written here. The 3D billboards and milestones read
+     their words from this page, so edit the text below and the ride follows. -->
+<main>
+<section id="hero">
+  <h1>I am Muddassir Iqbal,<br>Architect, Designer <span class="nb">&amp; Storyteller</span></h1>
+  <p class="hint">Scroll to ride</p>
+</section>
 
-    <div class="profile-img">
-      <img src="assets/img/my-profile-img - 2.jpg" alt="" class="img-fluid rounded-circle">
-    </div>
+<!-- data-images: how many files named assets/ride/img/<id>-1.webp, -2.webp ... the carousel shows.
+     data-color / data-ink: billboard panel and lettering. data-sign: line breaks on the billboard. -->
+<section id="portfolio" aria-labelledby="works-title">
+  <h2 id="works-title">Selected Works</h2>
+  <div class="projects">
 
-    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
-      <!-- Uncomment the line below if you also wish to use an image logo -->
-    <!-- <img src="assets/img/logo.png" alt="">-->
-      <h1 class="sitename">Muddassir Iqbal</h1>
-    </a>
+  <article class="project" id="miflight" data-images="5" data-color="#2f5fa8" data-ink="#ffffff" data-sign="MiFlight|Folio">
+    <h3>MiFlight Folio</h3><p class="kind">UX/UI</p>
+    <p class="tag">Complete fleet one click away</p>
+    <p>A web portal for airline staff to track any flight across the fleet, whether passenger, cargo or private. Critical flight details sit in one place, in real time.</p>
+    <dl><div><dt>Client</dt><dd>Revenue Management, Qatar Airways</dd></div><div><dt>Date</dt><dd>May 2022</dd></div></dl>
+    <p class="links"><a href="https://xd.adobe.com/view/805812a3-7d7b-4a8d-a04b-17b771c95d78-d50b/?fullscreen" target="_blank" rel="noopener">View prototype</a></p>
+  </article>
 
-    <div class="social-links text-center">
-    <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/muddassiriqbalsk/" class="linkedin" target="_blank">
-      <i class="bi bi-linkedin"></i>
-    </a>
+  <article class="project" id="mipeaks" data-images="5" data-color="#f2c230" data-ink="#241126" data-sign="MiPeaks|Calendar">
+    <h3>MiPeaks Calendar</h3><p class="kind">UX/UI</p>
+    <p class="tag">Anticipate demand, elevate strategy</p>
+    <p>Predicts seasonal and regional peaks in ticket demand from historical data and market trends, so airline teams can adjust fares before the rush arrives.</p>
+    <dl><div><dt>Client</dt><dd>Revenue Management, Qatar Airways</dd></div><div><dt>Date</dt><dd>February 2023</dd></div></dl>
+    <p class="links"><a href="https://xd.adobe.com/view/240287c2-6eab-401d-b5cb-c17126bb8bdf-7151/?fullscreen" target="_blank" rel="noopener">View prototype</a></p>
+  </article>
 
-    <!-- Behance -->
-    <a href="https://www.behance.net/muddassiriqbal" class="behance" target="_blank">
-      <i class="bi bi-behance"></i>
-    </a>
+  <article class="project" id="globetrotter" data-images="5" data-color="#7a2145" data-ink="#ffffff" data-sign="Globe-|trotter">
+    <h3>Globetrotter</h3><p class="kind">App and website</p>
+    <p class="tag">Tailored offbeat adventure guide</p>
+    <p>For young travellers looking for hidden gems. It builds personal itineraries and unusual travel packages, off the beaten path, on both phone and desktop.</p>
+    <dl><div><dt>Client</dt><dd>Passion project</dd></div><div><dt>Date</dt><dd>January 2024</dd></div></dl>
+    <p class="links"><a href="https://www.behance.net/gallery/210705023/Globetrotter" target="_blank" rel="noopener">View on Behance</a></p>
+  </article>
 
-    <!-- YouTube -->
-    <a href="https://www.youtube.com/c/your-youtube-channel" class="youtube" target="_blank">
-      <i class="bi bi-youtube"></i>
-    </a>
+  <article class="project" id="cockpit" data-images="6" data-color="#0f3b47" data-ink="#ffffff" data-sign="MiRevenue|Cockpit">
+    <h3>MiRevenue Cockpit</h3><p class="kind">UX/UI</p>
+    <p class="tag">Centralized navigation for airline administration</p>
+    <p>One hub for the apps used by inventory, demand, optimization, pricing and strategy teams. Staff move between them without losing their place, and each role sees its own view.</p>
+    <dl><div><dt>Client</dt><dd>Revenue Management, airline industry</dd></div><div><dt>Date</dt><dd>October 2023</dd></div></dl>
+  </article>
+
+  <article class="project" id="outlier" data-images="5" data-color="#e2532f" data-ink="#ffffff" data-sign="Outlier|Finder">
+    <h3>Outlier Finder</h3><p class="kind">UX/UI</p>
+    <p class="tag">Spot the outliers, optimize every flight</p>
+    <p>Finds upcoming flights that fall outside their expected pattern and queues them for review by country, airport and days to departure.</p>
+    <dl><div><dt>Client</dt><dd>Revenue Management, airline industry</dd></div><div><dt>Date</dt><dd>July 2023</dd></div></dl>
+  </article>
+
+  <article class="project" id="fuji" data-images="5" data-color="#0f1f33" data-ink="#fbe3b4" data-sign="Mt Fuji">
+    <h3>Mt Fuji</h3><p class="kind">UX research and UI</p>
+    <p class="tag">Video platform for large manufacturing companies</p>
+    <p>Research and interface design for subscription management: account, plans and a side-by-side comparison.</p>
+    <p class="links"><a href="https://xd.adobe.com/view/57330ed9-6f45-49e3-a894-8791d875e2a4-0260/?fullscreen" target="_blank" rel="noopener">View prototype</a></p>
+  </article>
+
+  <article class="project" id="gib-ux" data-images="1" data-color="#1f7a5c" data-ink="#ffffff" data-sign="Great|Indian|Brand">
+    <h3>Great Indian Brand</h3><p class="kind">UX research</p>
+    <p class="tag">UX research for an e-commerce platform</p>
+    <p>Market research and competitive analysis for a grocery and daily essentials platform, conceptualized during an apprenticeship at NEX Commerce Venture.</p>
+    <p class="links"><a href="https://xd.adobe.com/view/678c8a35-be14-4a30-af99-6fc60826187d-32df/?fullscreen" target="_blank" rel="noopener">View the research</a></p>
+  </article>
+
+  <article class="project" id="ptp" data-images="2" data-color="#35868f" data-ink="#ffffff" data-sign="Patient|Therapy|Portal">
+    <h3>Patient Therapy Portal</h3><p class="kind">Web and mobile app</p>
+    <p class="tag">Portal for neuromodulation patients’ treatment</p>
+    <p>Flows for doctors, patients and staff, on desktop and mobile. More details coming soon.</p>
+    <dl><div><dt>Field</dt><dd>Neuromodulation, health and pharma</dd></div><div><dt>Date</dt><dd>November 2024</dd></div></dl>
+  </article>
+
+  <article class="project" id="gib-pack" data-images="5" data-color="#f4b8c8" data-ink="#5a1a10" data-sign="Great|Indian|Brand">
+    <h3>Great Indian Brand Packaging</h3><p class="kind">Branding and packaging</p>
+    <p class="tag">Locally inspired, globally desired</p>
+    <p>Identity, gift boxes, bottles and app screens for the Great Indian Brand.</p>
+    <dl><div><dt>Client</dt><dd>Academic project</dd></div></dl>
+  </article>
+
+  <article class="project" id="bakra" data-images="6" data-color="#c98f52" data-ink="#241126" data-sign="Festive|Gift">
+    <h3>Festive Gift Design</h3><p class="kind">Product design</p>
+    <p class="tag">Knife set</p>
+    <p>A set of kitchen knives that lives inside a goat. Handles become horns, ears, arms and legs, and it comes in its own box.</p>
+    <p class="links"><a href="https://xd.adobe.com/view/01170cd5-dc0d-43a8-b146-869dddb415a8-5444/?fullscreen" target="_blank" rel="noopener">View presentation</a></p>
+  </article>
+
+  <article class="project" id="pasta" data-images="4" data-color="#c4262e" data-ink="#ffd84a" data-sign="Yo!|Pasta">
+    <h3>Yo! Pasta</h3><p class="kind">Packaging design</p>
+    <p class="tag">A box that grins back</p>
+    <p>The window in the box is the character’s smile, so you see the pasta before you open it.</p>
+    <dl><div><dt>Client</dt><dd>Academic project</dd></div><div><dt>Date</dt><dd>September 2020</dd></div></dl>
+  </article>
+
+  <article class="project" id="qurtuba" data-images="6" data-color="#5b2413" data-ink="#f9c02d" data-sign="Qurtuba">
+    <h3>Qurtuba</h3><p class="kind">Logo and branding</p>
+    <p class="tag">Group of Institutes</p>
+    <p>A Q with a flame inside, worked up from construction drawing to colour, single-colour and signage versions.</p>
+    <dl><div><dt>Client</dt><dd>Qurtuba Group of Institutes</dd></div><div><dt>Date</dt><dd>August 2019</dd></div></dl>
+  </article>
+
+  <article class="project" id="qockpit" data-images="7" data-color="#7c2413" data-ink="#ffffff" data-sign="Qockpit|Logo">
+    <h3>Qockpit Logo</h3><p class="kind">Logo design</p>
+    <p class="tag">Revenue management dashboard logo</p>
+    <p>A dial that reads as both Q and C, shown with the steps on the way to the final mark.</p>
+    <dl><div><dt>Client</dt><dd>Revenue Management, airline industry</dd></div><div><dt>Date</dt><dd>September 2023</dd></div></dl>
+  </article>
+
+  <article class="project" id="rebrand" data-images="6" data-color="#d9232e" data-ink="#ffffff" data-sign="Famous|Logos,|Rebranded">
+    <h3>Conceptual Rebranding</h3><p class="kind">Logo and branding</p>
+    <p class="tag">Famous logos, new businesses</p>
+    <p>An academic exercise that imagines well-known Indian brands in a different line of work. Not affiliated with any of them.</p>
+    <dl><div><dt>Client</dt><dd>Academic project</dd></div><div><dt>Date</dt><dd>August 2020</dd></div></dl>
+  </article>
+
+  <article class="project" id="sins" data-images="8" data-color="#33302e" data-ink="#ffffff" data-sign="The|Seven|Sins">
+    <h3>A Designer’s Obsession: The Seven Sins</h3><p class="kind">Photography</p>
+    <p class="tag">A photo essay depicting a designer’s obsession</p>
+    <dl><div><dt>Client</dt><dd>Academic project</dd></div><div><dt>Date</dt><dd>September 2019</dd></div></dl>
+  </article>
   </div>
+</section>
 
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i>About</a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
-
-        <!--  <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>-->
-        <li class="dropdown"><a href="#otherportfolios"><i class="bi bi-menu-button navicon"></i> <span>Other Portfolios</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-          <ul>
-            <li><a href="#">Architectural Works</a></li>
-            <li class="dropdown"><a href="Storytelling.html"><span>Storytelling</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul>
-                <li><a href="#">Filmmaking</a></li>
-                <li><a href="#">Photography</a></li>
-                <li><a href="#">Shayeri (Urdu Poetry)</a></li>
-                <li><a href="#">Stories</a></li>
-
-              </ul>
-            </li>
-            <li><a href="#">Personal Blogs</a></li>
-              <!--<li><a href="#">Dropdown 3</a></li>
-            <li><a href="#">Dropdown 4</a></li>-->
-          </ul>
-        </li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i>Let's Collaborate</a></li>
-      </ul>
-    </nav>
-
-  </header>
-
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-
-      <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in" class="">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- One-liner in H3 -->
-           <h4>Designing impactful Experiences, Spaces & Stories that resonate.</h4>
-
-        <h2>Muddassir Iqbal</h2>
-          <p>
-            I'm <span class="typed" data-typed-items="<strong>a Designer</strong>., <strong>an Architect</strong>., <strong>a Storyteller</strong>."
-
-          </span>
-          <span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span>
-          <span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span>
-        </p>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Brainwaves and Blueprint</h2>
-        <p>I am a dedicated professional with a diverse background in User Experience (UX) design, Visual and Communication design, and Architectural design.
-          With over 3+ years of experience as a Senior UI/UX Designer and 8+ years of overall professional experience, I have honed my skills in human-centered design, creating intuitive interfaces that align with user needs and are both functional and visually appealing.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4">
-            <img src="assets/img/my-profile-img.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 content">
-            <h2>Designer, Architect, Storyteller</h2>
-            <p class="fst-italic py-3">
-              I craft solutions that blend creativity, strategy, and empathy. My multidisciplinary background enables me to tackle design challenges from unique angles, merging functionality with artistry. I thrive on turning everyday problems into innovative design narratives. </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  
-                  <li><i class="bi bi-chevron-right"></i> <strong>Virtual Space</strong> <span>www.muddassiriqbal.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+91 8800 8585 80</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Pune, IND</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Masters</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>muddassiriqbalsk@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
-  <!--            <p class="py-3">
-              Officiis eligendi itaque labore et dolorum mollitia officiis optio vero. Quisquam sunt adipisci omnis et ut. Nulla accusantium dolor incidunt officia tempore. Et eius omnis.
-              Cupiditate ut dicta maxime officiis quidem quia. Sed et consectetur qui quia repellendus itaque neque.
-            </p> -->
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section light-background">
-
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
-        <p>I have honed my skills in human-centered design, creating intuitive interfaces that align with user needs and behaviors. My portfolio spans over various industries, including airlines and pharmaceuticals, where I have delivered user-centric solutions that are both functional and visually appealing.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">Digital Experience</li>
-            <li data-filter=".filter-product">Typography </li>
-            <li data-filter=".filter-branding">Branding & Logos</li>
-            <li data-filter=".filter-books">Visualography</li>
-            <li data-filter=".filter-storytelling">Storytelling</li>
-
-          </ul><!-- End Portfolio Filters -->
-
-  <!--MiFlight Folio -->
-  <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="https://xd.adobe.com/view/805812a3-7d7b-4a8d-a04b-17b771c95d78-d50b/?fullscreen" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/MiFlight Folio.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>UX/ UI</h4>
-      <p>MiFlight Folio: Complete fleet one click away</p>
-    </div>
+<!-- data-short: name on the milestone. data-year: year on the milestone. data-kind: study or work. -->
+<section id="resume" aria-labelledby="journey-title">
+  <div class="cartouche">
+    <h2 id="journey-title">Mi Journey</h2>
+    <p class="legend"><span class="study">Study</span><span class="work">Work</span></p>
   </div>
-  </div><!-- End Portfolio Item -->
+  <ol class="stops">
+    <li data-short="SPA" data-year="2011" data-kind="study">
+      <h3>Bachelor of Architecture</h3><p class="where">School of Planning and Architecture, New Delhi</p><p class="when">2011 – 2016</p>
+      <p>At SPA we don’t just draw blueprints; we practically live in them. Creativity is 90% perseverance and 10% last-minute miracles.</p></li>
+    <li data-short="KDS" data-year="2016" data-kind="work">
+      <h3>Architect</h3><p class="where">Kamath Design Studio, New Delhi</p><p class="when">Aug 2016 – Oct 2018</p>
+      <p>Design and working drawings with Vasanth and Revathi Kamath, including a resort in Ranthambore and the JIVA Spa and Healthcare Center in Faridabad.</p></li>
+    <li data-short="MI+" data-year="2017" data-kind="work">
+      <h3>MI+</h3><p class="when">2017</p></li>
+    <li data-short="ZEE" data-year="2018" data-kind="work">
+      <h3>Assistant Production &amp; Art Director</h3><p class="where">JAR Production House, ZEE Group, Mumbai</p><p class="when">Aug – Oct 2018</p>
+      <p>Exterior and interior sets, background art and props for the web series Rangbaaz.</p></li>
+    <li data-short="IIT" data-year="2019" data-kind="study">
+      <h3>Master of Design, Visual &amp; Communication Design</h3><p class="where">Indian Institute of Technology, Bombay</p><p class="when">2019 – 2021</p>
+      <p>Learning how to make a day last 28 hours, and taking ideas from sketches to proof of concept.</p></li>
+    <li data-short="NEX" data-year="2020" data-kind="work">
+      <h3>Apprenticeship</h3><p class="where">NEX Commerce Venture, New Delhi</p><p class="when">Apr – May 2020</p>
+      <p>Conceptualized The Great Indian Brand, an e-commerce platform for grocery and daily essentials.</p></li>
+    <li data-short="QR" data-year="2021" data-kind="work">
+      <h3>Senior UX/UI Designer</h3><p class="where">Cognizant, deployed at Qatar Airways, Abbott and Mylan Pharma</p><p class="when">From Jul 2021</p>
+      <p>Led UX/UI for the Qatar Airways revenue management Inventory team. Designed and implemented 11 products or modules in a year and a half.</p></li>
+    <li data-short="JPM" data-year="2025" data-kind="work">
+      <h3>JPM</h3><p class="when">2025</p></li>
+    <li data-short="CITI" data-year="2025" data-kind="work">
+      <h3>CITI</h3><p class="when">2025</p></li>
+  </ol>
+</section>
 
-
-
-  <!-- MiPeaks Calendar -->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-    <a href="https://xd.adobe.com/view/240287c2-6eab-401d-b5cb-c17126bb8bdf-7151/?fullscreen" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-    <div class="portfolio-content h-100">
-      <img src="assets/img/portfolio/MiPeaks Calendar.jpg" class="img-fluid" alt="">
-      <div class="portfolio-info">
-        <h4>UX/ UI</h4>
-        <p>MiPeaks Calendar: Anticipate Demand, Elevate Strategy</p>
-      </div>
-    </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!-- Globetrotter -->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-    <a href="https://www.behance.net/gallery/210705023/Globetrotter" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-    <div class="portfolio-content h-100">
-      <img src="assets/img/portfolio/globtrotter app.jpg" class="img-fluid" alt="">
-      <div class="portfolio-info">
-        <h4>UX/ UI</h4>
-        <p>Globetrotter: Tailored Offbeat Adventure Guide</p>
-      </div>
-    </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!--Mt Fuji-->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-    <a href="https://xd.adobe.com/view/57330ed9-6f45-49e3-a894-8791d875e2a4-0260/?fullscreen" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-    <div class="portfolio-content h-100">
-      <img src="assets/img/portfolio/Mt Fuji.jpg" class="img-fluid" alt="">
-      <div class="portfolio-info">
-        <h4>UX Research/ UI</h4>
-        <p>Mt Fuji: Video Platform for large Manufacturing Companies</p>
-      </div>
-    </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!-- UX Research -->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-    <a href="https://xd.adobe.com/view/678c8a35-be14-4a30-af99-6fc60826187d-32df/?fullscreen" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-    <div class="portfolio-content h-100">
-      <img src="assets/img/portfolio/UX research.jpg" class="img-fluid" alt="">
-      <div class="portfolio-info">
-        <h4>UX Research</h4>
-        <p>Great Indian Brand: UX research for e-Commerce platform</p>
-      </div>
-    </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-
-
-  <!--Outlier Finder -->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-    <a href="3. outlier finder.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-    <div class="portfolio-content h-100">
-      <img src="assets/img/portfolio/Outlier FInder.jpg" class="img-fluid" alt="">
-      <div class="portfolio-info">
-        <h4>UX/ UI</h4>
-        <p>Outlier Finder: Spot the outliers optimize every flight</p>
-      </div>
-    </div>
-  </div><!-- End Portfolio Item -->
-
-
-  <!--Forecast Precision
-                  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                    <div class="portfolio-content h-100">
-                      <img src="assets/img/portfolio/forecast precision.jpg" class="img-fluid" alt="">
-                      <div class="portfolio-info">
-                        <h4>UX/ UI</h4>
-                        <p>Forecast Precision: Advanced Demand Forecasting Tool</p>
-                        <a href="assets/img/portfolio/MiFlight Folio.jpg" title="MiFlight Folio" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                        <a href="4. Forecast Precision.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                      </div>
-                    </div>
-                  </div>-->
-                  <!-- End Portfolio Item -->
-
-
-  <!--MiRevenue Cockpit -->
-                    <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                      <a href="5. MiRevenue Cockpit.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-                      <div class="portfolio-content h-100">
-                        <img src="assets/img/portfolio/Mirevenue Cockpit.jpg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                          <h4>UX/ UI</h4>
-                          <p>MiRevenue Cockpit: Centralized Navigation for Airline Administration</p>
-                        </div>
-                      </div>
-                    </div><!-- End Portfolio Item -->
-
-
-  <!--Mifare Violations
-                      <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                        <div class="portfolio-content h-100">
-                          <img src="assets/img/portfolio/mifare violations.jpg" class="img-fluid" alt="">
-                          <div class="portfolio-info">
-                            <h4>UX/ UI</h4>
-                            <p>MiFare Violations: Comprehensive Airfare Violation Detection</p>
-                            <a href="assets/img/portfolio/MiFlight Folio.jpg" title="MiFlight Folio" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                          </div>
-                        </div>
-                      </div>-->
-                      <!-- End Portfolio Item -->
-
-
-
-
-  <!--Patenet Theraphy poratl-->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="PTP.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/PTP.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>UX/ UI</h4>
-      <p>PTP: Portal for Neuromodulation patients' treatment</p>
-    </div>
+<section id="contact" aria-labelledby="contact-title">
+  <div class="camp">
+    <h2 id="contact-title">Let’s Collaborate</h2>
+    <p><a class="mail" href="mailto:muddassiriqbalsk@gmail.com">muddassiriqbalsk@gmail.com</a></p>
+    <ul>
+      <li><a href="tel:+918800858580">+91 8800 8585 80</a></li>
+      <li><a href="https://www.linkedin.com/in/muddassiriqbalsk/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.behance.net/muddassiriqbal" target="_blank" rel="noopener">Behance</a></li>
+      <li><a href="https://www.behance.net/gallery/90640063/Architecture-Portfolio" target="_blank" rel="noopener">Architecture portfolio</a></li>
+      <li><a href="https://www.behance.net/gallery/90637053/Filmography-Portfolio" target="_blank" rel="noopener">Filmography</a></li>
+    </ul>
+    <p class="fine">NIBM, Pune 411048 &nbsp; &copy; Muddassir Iqbal</p>
   </div>
-  </div><!-- End Portfolio Item -->
+</section>
+</main>
 
+<p id="tip" aria-hidden="true">Click a billboard to pull over</p>
+<div id="card" aria-hidden="true"></div>
 
-
-
-  <!--Great Indian Brand Packaging -->
-
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="Great Indian Brand Packaging.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/GIB packaging.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>Branding</h4>
-      <p>Great Indian Brand: Branding and Packaging Design</p>
-    </div>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+  <button id="back" type="button"><span aria-hidden="true">←</span> Back to the road</button>
+  <div class="info"></div>
+  <div class="slides">
+    <button id="prev" type="button" aria-label="Previous image">←</button>
+    <span id="count" aria-live="polite"></span>
+    <button id="next" type="button" aria-label="Next image">→</button>
   </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!--Bakra Gift -->v
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="https://xd.adobe.com/view/01170cd5-dc0d-43a8-b146-869dddb415a8-5444/?fullscreen" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/bakra eid gift.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>Product Design</h4>
-      <p>Festive Gift Design: Knife Set</p>
-    </div>
-  </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!--Yo Pasta Packaging design -->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="Yo Pasta.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/Packaging design.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>Packaging Design</h4>
-      <p>Packaging Design: Yo! Pasta</p>
-    </div>
-  </div>
-  </div><!-- End Portfolio Item -->
-
-  <!--Qurtuba Logo-->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="Qurtuba logo.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/Qurtuba logo.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>Logo & Branding</h4>
-      <p>Qurtuba (Group of Institutes) Logo & Branding</p>
-    </div>
-  </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-
-  <!--Cockpit Logos -->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="Qockpit logo.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/Cockpit logo.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>Logo Design</h4>
-      <p>Qockpit Logo: Revenue Management Dashboard Logo</p>
-    </div>
-  </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!--Logo herapheri-->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="Conceptual rebranding.html" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/Tata milky.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-      <h4>Branding</h4>
-      <p>Conceptual Rebranding: Famous Logos</p>
-    </div>
-  </div>
-  </div><!-- End Portfolio Item -->
-
-
-<!--
-
-
-
-  <!--Cafe Guftugu logo
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Cafe Guftugu logo.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Branding 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/branding-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>-->
-            <!-- End Portfolio Item -->
-
-
-
-  <!--Magazine Deisgn
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/architectchore magzine.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Books 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/portfolio/books-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div>-->
-            <!-- End Portfolio Item -->
-
-    <!--Magazine Deisgn
-                      <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-                          <div class="portfolio-content h-100">
-                            <img src="assets/img/portfolio/For Behance Cafe Guftugu.jpg" class="img-fluid" alt="">
-                            <div class="portfolio-info">
-                              <h4>Books 1</h4>
-                              <p>Lorem ipsum, dolor sit amet consectetur</p>
-                              <a href="assets/img/portfolio/books-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                              <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                            </div>
-                          </div>
-                        </div>-->
-                        <!-- End Portfolio Item -->
-
-
-
-          </div><!-- End Portfolio Container -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Portfolio Section -->
-
-
-    <!-- Stats Section -->
-
-
-
-<section id="stats" class="stats section" style="background-color: #003148; color: white;">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="container section-title" data-aos="fade-up">
-          <h2>Talent Toolbox</h2>
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6">
-    <div class="stats-item">
-      <i class="bi bi-person-lines-fill" style="margin-right: 10px;"></i>
-      <span style="font-weight: bold; font-size: 24px;">Design Research</span>
-      <p> <span>Blending data and empathy to empower designs</span></p>
-    </div>
-  </div><!-- End Stats Item -->
-
-
-  <div class="col-lg-3 col-md-6">
-<div class="stats-item">
-  <i class="bi bi-brush" style="margin-right: 10px;"></i>
-<span style="font-weight: bold; font-size: 24px;">Interaction & Visual Design</span>
-<p> <span>Designing visuals that drive seamless user interactions</span></p>
 </div>
-</div><!-- End Stats Item -->
-
-<div class="col-lg-3 col-md-6">
-<div class="stats-item">
-  <i class="bi bi-file-earmark-post" style="margin-right: 10px;"></i>
-<span style="font-weight: bold; font-size: 24px;">Prototyping & Wireframing</span>
-<p> <span>Transforming ideas into interactive experiences</span></p>
-</div>
-</div><!-- End Stats Item -->
-
-<div class="col-lg-3 col-md-6">
-<div class="stats-item">
-  <i class="bi bi-fonts" style="margin-right: 10px;"></i>
-<span style="font-weight: bold; font-size: 24px;">Typography & Calligraphy </span>
-<p> <span>Where words become art</span></p>
-</div>
-</div><!-- End Stats Item -->
-
-<div class="col-lg-3 col-md-6">
-<div class="stats-item">
-  <i class="bi bi-building" style="margin-right: 10px;"></i>
-<span style="font-weight: bold; font-size: 24px;">Architectural Design</span>
-<p> <span>Designing spaces that inspire and innovate</span></p>
-</div>
-</div><!-- End Stats Item -->
-
-<div class="col-lg-3 col-md-6">
-<div class="stats-item">
-  <i class="bi bi-signpost" style="margin-right: 10px;"></i>
-<span style="font-weight: bold; font-size: 24px;">Branding & Logo Design</span>
-<p> <span>Designing Logos that tells your brand's story</span></p>
-</div>
-</div><!-- End Stats Item -->
-
-<div class="col-lg-3 col-md-6">
-<div class="stats-item">
-  <i class="bi bi-box" style="margin-right: 10px;"></i>
-<span style="font-weight: bold; font-size: 24px;">Packaging Design</span>
-<p> <span>Transforming products into unforgettable experiences</span></p>
-</div>
-</div><!-- End Stats Item -->
-
-<div class="col-lg-3 col-md-6">
-<div class="stats-item">
-  <i class="bi bi-camera-reels" style="margin-right: 10px;"></i>
-<span style="font-weight: bold; font-size: 24px;">Filmmaking & Photography</span>
-<p> <span>Designing spaces that inspire and innovate</span></p>
-</div>
-</div><!-- End Stats Item -->
-
-
-
-
-        </div>
-
-      </div>
-
-    </section><!-- /Stats Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Strengths & Savvy</h2>
-    <!--    <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> -->
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row skills-content skills-animation">
-
-          <div class="col-lg-12">
-
-            <div class="progress">
-              <span class="skill"><span>Sketching and Handwork</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Figma</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Adobe XD</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-          <div class="col-lg-12">
-
-            <div class="progress">
-              <span class="skill"><span>Adobe Photoshop</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Procreate</span> <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Generative AI</span> <i class="val">55%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Resume</h2>
-        <p>My expertise lies in understanding user challenges and transforming them into enjoyable digital experiences. Notably, as the lead designer for the Inventory team at one of the world's LEADING Airways' Revenue Management department, I developed UI/UX standards for the organization and provided solutions to complex design challenges.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row">
-
-        <!--  <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professional Profile</h3>
-
-            <div class="resume-item pb-0">
-              <h4>Mudassar Iqbal</h4>
-              <p><em>I have honed my skills in human-centered design, creating intuitive interfaces that align with user needs and behaviors. My professional practice spans various industries, including airlines and pharmaceuticals, where I have delivered user-centric solutions that are both functional and visually appealing.</em></p>
-              <ul>
-                <li>NIBM, Pune, M.H. IND</li>
-                <li>(+91) 8800 8585 80</li>
-                <li>muddassiriqbalsk@gmail.com</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Educational Endeavors</h3>
-            <div class="resume-item">
-              <h4>Master of Design in Visual & Communication Design</h4>
-              <h5>2019 - 2021</h5>
-              <p><em><strong>Indian Institute of Technology, Bombay (IIT- Bombay)</strong></em></p>
-              <li>From acing designs to surviving DisCo, IIT Bombay showed me how to handle any challenge — Competitions or deadlines.</li>
-              <li>"The Insti" goes way beyond textbooks and lecture halls. Here, learning means figuring out how to make a day last 28 hours, surviving on chai and Frankies</li>
-              <li> It’s where I learned to dive into resourceful books, uncover insights from endless research, and build things from scratch, taking ideas from sketches to proof-of-concepts.</li>
-              <li>where nights are longer than days, and the real competition isn’t just in the classroom—it’s at the LAN party, the sports field, or</li>
-              <li> that 3 a.m. debate about which hostel has the best mess food (spoiler: it’s still up for debate).</li>
-              <li>The faculty were nothing short of incredible, pouring their hearts into teaching and guiding us through every step.</li>
-
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-  <h4>Bachelor of Architecture</h4>
-  <h5>2011 - 2016</h5>
-  <p><em><strong>School of Planning and Architecture, New Delhi (SPA-Delhi)</strong></em></p>
-  <div class="col-lg-12" data-aos="fade-up" data-aos-delay="200">
-    <li>At SPA Talli, sorry I mean Dilli ;), we don’t just draw blueprints; we practically live in them.</li>
-    <li>SPA students know that "sleep" is just an abstract concept, like "On-Time Submission" "Happy Guide" and "Perfect Designs."</li>
-    <li>Here, the design studio is more of a second home, where chai-fueled all-nighters are a rite of passage, and every critique session feels like a plot twist in a thriller.</li>
-    <li>Whether it's cramming for the next jury or squeezing in a last-minute model, SPA teaches you that creativity is 90% perseverance and 10% last-minute miracles.</li>
-    <li>SPA isn't just a college; it’s an experience—one where we learn that sometimes, the best designs are made in the 11th hour and...</li>
-    <li>Every corner of Delhi can be a potential site for inspiration.</li>
-
-  </div>
-</div><!-- End Resume Item -->
-
-
-
-          </div>
-
-          <div class="col-lg-12" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Enlightenment Endeavors</h3>
-            <div class="resume-item">
-              <h4>Senior UX/ UI Designer</h4>
-              <h5>Feb 2022- Jun 2024</h5>
-              <p><em><strong>Cognizant (Deployed at Qatar Airways) </strong></em></p>
-              <ul>
-                <li>Played a key role as a Senior UX/UI Designer for Qatar Airways while
-                  being deployed by Cognizant</li>
-                <li>Led UX/UI design efforts to enhance user experiences across various projects.</li>
-                <li>Supervised and spearheaded UX/UI design initiatives for Qatar Airways RM Department's Inventory POD.</li>
-
-                <li>Created Multiscreen web design system for Flight Searches (Flight 360), Forecasting of flights (Forecast Accuracy). </li>
-                <li>Conceptualized & created UX UI flows for their detection of upcoming outlier flights (Outlier Detector). </li>
-                <li>Conceptualized & created UX UI flows for Local and Global Peak Management (Peak Calendar). </li>
-                <li>Established standard documentation outlining UX flows and UI elements, ensuring consistency in the organizations brand identity across various modules and departments.</li>
-                <li>Successfully designed and implemented 11 products or modules in the last 1.5 years.</li>
-                <li>Conducted comprehensive usability testing, UX research, stakeholder interviews, and persona development to inform design decisions.</li>
-                <li>Produced wireframes and high-fidelity prototypes to visualize and iterate on design concepts. </li>
-
-
-
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Senior Experience Designer (Hybrid)</h4>
-              <h5>Jul 2021 - Present </h5>
-              <p><em><strong>Cognizant (Deployed at Abbott)</strong></em></p>
-              <ul>
-                <li>Conducted heuristic evaluation of the existing Patient Portal to identify usability issues and improve user experience.</li>
-                <li>Conceptualized and developed a New Patient Therapy Portal tailored for Neuromodulation patients.</li>
-                <li>Designed comprehensive UX flows for the PTA portal, addressing the needs of various stakeholders, including doctors, patients, and staff members.</li>
-                <li>Standardized design components, resulting in a comprehensive component library for future use.</li>
-                <li>Executed wireframing and prototyping for both desktop and mobile interfaces.</li>
-                <li>Developed responsive designs to ensure optimal user experience across different screen sizes.</li>
-                <p><em><strong>Cognizant (Deployed at Mylan Pharma)</strong></em></p>
-                <li>Designed the UX flow and UI for a shared email inbox as part of the migration project from Lotus Notes to SharePoint for Mylan Pharma.</li>
-                <li>Developed streamlined user flows to enhance usability for shared account stakeholders.</li>
-                <li>Established a cohesive visual language for the shared inbox interface.</li>
-
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Apprenticeship</h4>
-              <h5>Apr - May 2020 </h5>
-              <p><em><strong>NEX Commerce Venture (New Delhi)</strong></em></p>
-              <ul>
-                <li>Conceptualized "The Great Indian Brand," an e-commerce platform for grocery and daily essentials.</li>
-                <li>Conducted market research and competitive analysis to inform UX design decisions and strategies.</li>
-                <li>Contributed to the creation of intuitive and visually appealing interfaces, enhancing user interaction and satisfaction.</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-                <div class="resume-item">
-                  <h4>Assistant Production & Art Director</h4>
-                  <h5>Aug - Oct 2018</h5>
-                  <p><em><strong>JAR Production House, ZEE Group (Mumbai)</strong></em></p>
-                  <ul>
-                    <li>Designed exterior and interior sets for the web series Rangbaaz.</li>
-                    <li>Assisted in art production for variou sequences of the series.</li>
-                    <li>Created background art and props to enhance visual storytelling across multiple scenes.</li>
-
-
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Architect</h4>
-              <h5>Aug 2016 - Oct 2018</h5>
-              <p><em><strong>Kamath Design Studio (New Delhi)</strong></em></p>
-              <ul>
-                <li>Collaborated with Architects Vasanth and Revathi Kamath to design and produce working drawings for projects, including a resort in Ranthambore and the JIVA Spa and Healthcare Center in Faridabad.</li>
-
-
-          </ul>
-        </div><!-- Edn Resume Item -->
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Resume Section -->
-
-
-
-    <!-- Services Section -->
-<!--
-   <section id="services" class="services section">
-      <!-- Section Title -->
-    <!--   <div class="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-      </div><!-- End Section Title -->
-<!--
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon flex-shrink-0"><i class="bi bi-briefcase"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Lorem Ipsum</a></h4>
-              <p class="description">Voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident</p>
-            </div>
-          </div>
-          <!-- End Service Item -->
-<!--
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon flex-shrink-0"><i class="bi bi-card-checklist"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Dolor Sitema</a></h4>
-              <p class="description">Minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat tarad limino ata</p>
-            </div>
-          </div><!-- End Service Item -->
-<!--
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon flex-shrink-0"><i class="bi bi-bar-chart"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Sed ut perspiciatis</a></h4>
-              <p class="description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur</p>
-            </div>
-          </div><!-- End Service Item -->
-<!--
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon flex-shrink-0"><i class="bi bi-binoculars"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Magni Dolores</a></h4>
-              <p class="description">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</p>
-            </div>
-          </div><!-- End Service Item -->
-<!--
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon flex-shrink-0"><i class="bi bi-brightness-high"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Nemo Enim</a></h4>
-              <p class="description">At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque</p>
-            </div>
-          </div><!-- End Service Item -->
-<!--
-          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
-            <div class="icon flex-shrink-0"><i class="bi bi-calendar4-week"></i></div>
-            <div>
-              <h4 class="title"><a href="service-details.html" class="stretched-link">Eiusmod Tempor</a></h4>
-              <p class="description">Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi</p>
-            </div>
-          </div><!-- End Service Item -->
-<!--
-        </div>
-
-      </div>
-
-    </section>
-              -->
-    <!-- /Services Section -->
-
-    <!-- Testimonials Section -->
-
- <section id="testimonials" class="testimonials section light-background">
-
-      <!-- Section Title -->
-    <!--     <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-  <!--       <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 1,
-                  "spaceBetween": 40
-                },
-                "1200": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 1
-                }
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Working with Muddassir on Jet Matics' branding and experience design was a transformative experience. His creative vision and attention to detail brought our brand to life, capturing the essence of modern air travel with elegance and precision.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/aniket chuske.png" class="testimonial-img" alt="">
-                <h3>Aniket Mhaske</h3>
-                <h4>Director @ Jet Matics</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-  <!--             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-    <!--           <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-    <!--           <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-  <!--             <div class="swiper-slide">
-              <div class="testimonial-item">
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
-
-
-<!-- Other Portfolio Section -->
-    <section id="otherportfolios" class="portfolio section light-background">
-
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Other Portfolios</h2>
-        <p></p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-
-
-  <!--Architecture Portfolio -->
-  <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-  <a href="https://www.behance.net/gallery/90640063/Architecture-Portfolio  " class="portfolio-link" target="_blank"> <!-- Add the link here -->
-  <div class="portfolio-content h-100">
-    <img src="assets/img/portfolio/architecture.jpg" class="img-fluid" alt="">
-    <div class="portfolio-info">
-
-      <p>Architecture Portfolio</p>
-    </div>
-  </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!-- Filmography -->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-    <a href="https://www.behance.net/gallery/90637053/Filmography-Portfolio" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-    <div class="portfolio-content h-100">
-      <img src="assets/img/portfolio/logo temp.jpg" class="img-fluid" alt="">
-      <div class="portfolio-info">
-        <p>Filmography</p>
-      </div>
-    </div>
-  </div><!-- End Portfolio Item -->
-
-
-
-  <!--Storytelling-->
-  <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-    <a href="#" class="portfolio-link" target="_blank"> <!-- Add the link here -->
-    <div class="portfolio-content h-100">
-      <img src="assets/img/portfolio/Storytelling.jpg" class="img-fluid" alt="">
-      <div class="portfolio-info">
-        <p>Storytelling (Updating Soon...)</p>
-      </div>
-    </div>
-  </div><!-- End Portfolio Item -->
-</div><!-- End Portfolio Container -->
-
-</div>
-
-</div>
-
-</section><!-- /Portfolio Section -->
-
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Let's Collaborate</h2>
-        <p></p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-5">
-
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-geo-alt flex-shrink-0"></i>
-                <div>
-                  <h3>Address</h3>
-                  <p>NIBM, Pune. M.H. 411048</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                <i class="bi bi-telephone flex-shrink-0"></i>
-                <div>
-                  <h3>Call Me</h3>
-                  <p>(+91) 8800 8585 80</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-envelope flex-shrink-0"></i>
-                <div>
-                  <h3>Email Me</h3>
-                  <p>muddassiriqbalsk@gmail.com</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1298.3234383921813!2d73.89421662577502!3d18.462906783251487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sparge%20nagar!5e0!3m2!1sen!2sin!4v1728761284369!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" frameborder="0" style="border:0; width: 100%; height: 270px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <label for="name-field" class="pb-2">Your Name</label>
-                  <input type="text" name="name" id="name-field" class="form-control" required="">
-                </div>
-
-                <div class="col-md-6">
-                  <label for="email-field" class="pb-2">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="subject-field" class="pb-2">Subject</label>
-                  <input type="text" class="form-control" name="subject" id="subject-field" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <label for="message-field" class="pb-2">Message</label>
-                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Contact Section -->
-
-
-
-  </main>
-
-  <footer id="footer" class="footer position-relative light-background">
-
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">Muddassir Iqbal</strong> <span>All Rights Reserved</span></p>
-      </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="muddassiriqbal.com">Muddassir Iqbal</a>
-      </div>
-    </div>
-
-  </footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+<script type="module" src="assets/ride/js/main.js"></script>
 </body>
-
 </html>
