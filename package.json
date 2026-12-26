@@ -1,0 +1,15 @@
+{
+  "name": "miportfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild assets/js/src/rider-stops.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/js/rider.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

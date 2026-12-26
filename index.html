@@ -31,7 +31,7 @@
 </header>
 
 <main>
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" data-rider-stop="Hello" data-rider-side="left">
     <h1><span class="a">I trained to <br>design buildings.</span> <span class="b">Now I design <br>software.</span></h1>
     <p class="who">I’m Muddassir, a UX/UI designer in Pune. I turn complicated work, like running an airline’s revenue, into screens people can find their way around.</p>
     <svg class="draw" viewBox="0 -8 1200 500" role="img" aria-label="Line drawing of a house whose walls and windows rearrange into a software dashboard">
@@ -40,11 +40,12 @@
       <g id="asU" style="opacity:0"><path class="dim" d="M180 456H1020M180 448v16M1020 448v16"/><text x="600" y="482" text-anchor="middle">dashboard, 1440 px</text></g>
     </svg>
     <div class="morph"><span class="hand" aria-hidden="true">Building</span><input id="morph" type="range" min="0" max="100" value="100" aria-label="Turn the building into an interface"><span class="hand" aria-hidden="true">Interface</span></div>
+    <span class="bay" aria-hidden="true"></span>
   </section>
 
-  <section class="work" id="portfolio">
-    <h2>Selected work</h2>
-    <p class="lede">Drag across any screen to see the structure underneath it.</p>
+  <section class="work" id="portfolio" data-rider-stop="Work" data-rider-side="right">
+    <div class="head"><div><h2>Selected work</h2>
+    <p class="lede">Drag across any screen to see the structure underneath it.</p></div><span class="bay" aria-hidden="true"></span></div>
     <article class="project wide">
       <div class="cmp">
         <img src="assets/img/home/cockpit.webp" width="1600" height="898" alt="MiRevenue Cockpit dashboard with revenue summary, performance charts and alert cards" loading="lazy">
@@ -110,9 +111,9 @@
     </div>
   </section>
 
-  <section class="process" id="process">
-    <h2>How an idea gets built</h2>
-    <p class="lede">My clearest record of process is a gift for Eid: a set of kitchen knives that lives inside a goat. Outline, fit, make, place. Screens go through the same four.</p>
+  <section class="process" id="process" data-rider-stop="Process" data-rider-side="left">
+    <div class="head"><span class="bay" aria-hidden="true"></span><div><h2>How an idea gets built</h2>
+    <p class="lede">My clearest record of process is a gift for Eid: a set of kitchen knives that lives inside a goat. Outline, fit, make, place. Screens go through the same four.</p></div></div>
     <div class="scene">
       <div class="stage" data-step="1">
         <img src="assets/img/home/goat-1.webp" width="900" height="960" alt="Line drawing of a seated goat" data-s="1">
@@ -129,10 +130,10 @@
     </div>
   </section>
 
-  <section class="play" id="otherportfolios">
+  <section class="play" id="otherportfolios" data-rider-stop="Playground" data-rider-side="right">
     <div class="head">
-      <div><h2>Playground</h2><p class="lede">Packaging, logos, photographs and a few jokes. <span class="desk">Move things around.</span> Select one to look closer.</p></div>
-      <div class="acts desk"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="tidy" type="button">Tidy up</button></div>
+      <div><h2>Playground</h2><p class="lede">Packaging, logos, photographs and a few jokes. <span class="desk">Move things around.</span> Select one to look closer.</p><div class="acts desk"><button class="btn" id="shuffle" type="button">Shuffle</button><button class="btn" id="tidy" type="button">Tidy up</button></div></div>
+      <span class="bay" aria-hidden="true"></span>
     </div>
     <div class="board">
       <button class="piece" type="button" style="--l:3%;--t:5%;--w:21%;--r:-3deg" data-title="Yo! Pasta" data-note="Packaging, 2020. The window is his grin: you see the pasta before you open the box." data-set="p-pasta p-pasta-2 p-pasta-3"><img src="assets/img/home/p-pasta.webp" width="983" height="984" alt="Yo! Pasta box with an illustrated face whose teeth are a window onto the pasta" loading="lazy" draggable="false"><span>Yo! Pasta</span></button>
@@ -147,10 +148,11 @@
     <p class="elsewhere">There’s more on Behance: <a href="https://www.behance.net/gallery/90640063/Architecture-Portfolio" target="_blank" rel="noopener">architecture</a> and <a href="https://www.behance.net/gallery/90637053/Filmography-Portfolio" target="_blank" rel="noopener">filmography</a>.</p>
   </section>
 
-  <section class="path" id="resume">
+  <section class="path" id="resume" data-rider-stop="Path" data-rider-side="left">
     <div class="me" id="about">
       <img src="assets/img/home/portrait.webp" width="800" height="861" alt="Stencil portrait of Muddassir in profile, wearing glasses" loading="lazy">
       <p>Architect, then set designer, then IIT Bombay, then airline and healthcare software. I still start with the plan, and I still care about how people move through the space.</p>
+      <span class="bay" aria-hidden="true"></span>
     </div>
     <div>
       <h2>The path here</h2>
@@ -171,7 +173,8 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" data-rider-stop="Contact" data-rider-side="right">
+    <div class="head"><div>
     <h2>Got something complicated?</h2>
     <p class="lede" style="color:inherit">I’m available for freelance work, and always up for a good problem.</p>
     <a class="mail" href="mailto:muddassiriqbalsk@gmail.com">muddassiriqbalsk@gmail.com</a>
@@ -179,7 +182,7 @@
       <button class="btn" id="copy" type="button" data-mail="muddassiriqbalsk@gmail.com" aria-live="polite">Copy email</button>
       <a class="btn" href="https://www.linkedin.com/in/muddassiriqbalsk/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://www.behance.net/muddassiriqbal" target="_blank" rel="noopener">Behance</a>
-    </div>
+    </div></div><span class="bay" aria-hidden="true"></span></div>
     <footer><span>&copy; Muddassir Iqbal</span><span>Pune, India</span></footer>
   </section>
 </main>
@@ -239,6 +242,8 @@
     <img src="assets/img/home/p-pasta.webp" alt="" loading="lazy">
     <div class="ctl"><span id="setCount"></span><div><button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div></div>
   </dialog>
+<div class="road" aria-hidden="true"></div>
 <script src="assets/js/home.js"></script>
+<script type="module" src="assets/js/rider.js"></script>
 </body>
 </html>

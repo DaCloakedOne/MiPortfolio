@@ -43,7 +43,7 @@ h3{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.1;font-weight:660;font-str
 .bar li a:hover,.bar li a[aria-current]{border-color:var(--blue);color:var(--blue)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:calc(100svh - 60px);display:flex;flex-direction:column;padding:clamp(28px,4.5vh,56px) var(--gutter) 22px;isolation:isolate}
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - 60px);display:flex;flex-direction:column;padding:clamp(28px,4.5vh,56px) var(--gutter) 22px}
 .hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px);background-size:32px 32px;background-position:center bottom}
 .hero::before{--g:#e3e2da}
 .hero::after{--g:var(--blue);opacity:0;transition:opacity .4s;-webkit-mask:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000a,transparent);mask:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000a,transparent)}
@@ -120,7 +120,6 @@ section{padding:0 var(--gutter)}
 
 /* playground */
 .play{padding-top:var(--gap-section)}
-.play .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .board{position:relative;height:clamp(600px,54vw,880px);margin-top:36px;border:1px solid var(--ink);background:var(--sheet) radial-gradient(#c4c6cf 1.2px,transparent 1.3px) 0 0/24px 24px;overflow:hidden}
 .piece{position:absolute;left:var(--l);top:var(--t);width:var(--w);padding:0;border:0;background:none;text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg));transition:transform .5s var(--ease)}
 .piece.drag{cursor:grabbing;transition:none}
@@ -132,7 +131,6 @@ section{padding:0 var(--gutter)}
 
 /* path */
 .path{padding-top:var(--gap-section);display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,90px);align-items:start}
-.path .me{position:sticky;top:96px}
 .path .me img{width:min(100%,330px);mix-blend-mode:multiply}
 .path .me p{margin-top:22px;max-width:36ch}
 .job{border-top:1px solid var(--ink)}
@@ -200,7 +198,7 @@ html:has(dialog[open]){overflow:hidden}
   .stage [data-s="4"]{width:auto;max-width:100%}
   .steps{position:relative}
   .steps li,.steps li:last-child{min-height:46svh;justify-content:flex-start;padding-top:24px}
-  .path{grid-template-columns:1fr}.path .me{position:static}.path .me img{width:220px}
+  .path{grid-template-columns:1fr}.path .me img{width:220px}
 }
 @media (max-width:640px){
   .bar .opt{display:none}
@@ -224,3 +222,29 @@ html:has(dialog[open]){overflow:hidden}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 @media (max-width:350px){.bar .name,.bar li a{font-size:.9rem}.morph{gap:12px}.morph input{width:40vw}}
+
+/* Rider: .bay is the empty space kept for it in each section, .road is its layer.
+   Order: section background, rider, section content. */
+body{position:relative}
+.road{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:1}
+main>section>*{position:relative;z-index:2}
+.bay{display:block;flex:none;width:240px;height:220px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.head>div{min-width:0}
+.head+.project{margin-top:36px}
+.hero .bay{position:absolute;left:calc(var(--gutter) - 16px);bottom:56px}
+.process .head{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,90px)}
+.path .bay{margin-top:20px}
+@media (max-width:1250px),(max-width:1400px) and (min-height:850px){
+  .hero .bay{position:relative;left:auto;bottom:auto}
+}
+@media (max-width:900px){
+  .process .head{display:flex}
+}
+@media (max-width:640px){
+  .bay{width:150px;height:140px}
+  .head,.process .head{display:block}
+  [data-rider-side=right] .bay{margin:12px 0 0 auto}
+  [data-rider-side=left] .bay{margin:12px 0 0}
+  .process .head .bay{margin:0 0 12px}
+}
