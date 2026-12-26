@@ -223,3 +223,4 @@ html:has(dialog[open]){overflow:hidden}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+@media (max-width:350px){.bar .name,.bar li a{font-size:.9rem}.morph{gap:12px}.morph input{width:40vw}}
