@@ -10,6 +10,7 @@ To try it locally, run `python3 -m http.server` in the repository root and open 
 | Project images | `SETS` in `tools/build-ride-images.py`, run it, then set `data-images` on the project |
 | Panels, type, buttons | `ride.css` |
 | Landing mountains, trees, birds | `js/landing.js` |
+| Landing signature | the `sign` drawing in `index.html`; colour and place under `.sign` in `ride.css` |
 | Landscape, road, billboards | `js/world.js` |
 | Camera, scrolling, time of day | `js/main.js` |
 
