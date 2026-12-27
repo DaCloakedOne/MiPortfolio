@@ -28,14 +28,14 @@ h1{position:relative}h1>span,.who{display:block;width:max-content;white-space:no
 .lead{margin-bottom:.1em}.role{margin-top:.42em}
 .wrap .role{width:var(--room);white-space:normal;text-wrap:balance}
 /* the signature sits behind the name; on phones, in the open sky below the text */
-.sign{position:absolute;right:0;top:calc(100% + 6px);width:min(47vw,230px);fill:#ff8546;overflow:visible;pointer-events:none}
+.sign{position:absolute;right:0;top:calc(100% + 6px);width:min(37.6vw,184px);fill:#ff8546;overflow:visible;pointer-events:none}
 .sign mask path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
 .name,.role{z-index:1}.role{position:relative}
 .who{position:relative}
-@media(min-width:700px){.name{position:relative}.sign{right:auto;left:5.02em;top:-.79em;width:4.085em}}
+@media(min-width:700px){.name{position:relative}.sign{right:auto;left:5.42em;top:-.62em;width:3.268em}}
 /* short windows: keep the signature clear of the menu */
 @media(min-width:700px) and (min-height:501px){.ride #hero{padding-top:max(clamp(84px,14.5vh,170px),calc(58px + 8.4vh))}}
-@media(min-width:700px) and (max-height:500px){.ride #hero{padding-top:66px}.sign{left:7.7em;top:-.1em;width:2.7em}}
+@media(min-width:700px) and (max-height:500px){.ride #hero{padding-top:66px}.sign{left:7.7em;top:.05em;width:2.16em}}
 /* reveal: the name rises like the sun behind a ridge, then the thin line is drawn left to right */
 .who i{display:inline-block;font-style:normal}
 .wait .who,.rise .who{clip-path:inset(-12% -2% -14%)}
