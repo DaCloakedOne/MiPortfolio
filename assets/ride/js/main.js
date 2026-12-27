@@ -309,6 +309,7 @@ function frame() {
     const px = (v.x + 1) / 2 * vw + 10, py = (1 - v.y) / 2 * vh, ch = card.offsetHeight; card.style.transform = `translate(${clamp(px, 16, vw - 336).toFixed(1)}px,${clamp(py - (up ? ch * .62 : ch * .42), 74, vh - ch - 16).toFixed(1)}px)`;
   }
   tip.classList.toggle('on', T > 1.02 && T < 2.3 && opened < 0);
+  $('.hint').style.visibility = T > .12 ? 'hidden' : '';
   $('.cartouche').style.visibility = c > .12 ? 'hidden' : '';
   const cur = T < 1 ? -1 : T < WORKS_END + .6 ? 0 : T < LEAVE + .6 ? 1 : 2; if (cur !== frame.cur) { frame.cur = cur; navs.forEach((n, i) => i === cur ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')); }
 
