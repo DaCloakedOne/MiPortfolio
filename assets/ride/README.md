@@ -17,4 +17,4 @@ A milestone with no `<p class="where">` shows only its stone, without a detail c
 A link such as `index.html#mipeaks` opens that project straight away.
 
 `rider.glb` is a lighter copy of `rider-kit/public/rider.glb` (fewer triangles, smaller texture, same clips and node names).
-Without WebGL the page shows the same content as a normal page. Fonts: Helvetica where installed, otherwise TeX Gyre Heros (see `fonts/LICENSE.txt`).
+Without WebGL the page shows the same content as a normal page. Fonts: Helvetica where installed, otherwise TeX Gyre Heros (see `fonts/LICENSE.txt`). The thin landing lines use Helvetica Neue Light, otherwise Inter Tight Light.

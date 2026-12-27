@@ -2,6 +2,7 @@
 @font-face{font-family:"Ride";src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Helvetica Bold"),local("Helvetica-Bold"),url(fonts/heros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--ink:#2a1029;--paper:#fff6ec;--sun:#e8412a;--stone:#f5c02c;--g:clamp(16px,3.2vw,52px);
   --font:"Ride","Helvetica Neue",Helvetica,Arial,sans-serif}
+@font-face{font-family:"RideThin";src:local("Helvetica Neue Light"),local("HelveticaNeue-Light"),url(fonts/inter-tight-light.woff2) format("woff2");font-weight:300;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 html{background:#fddcc8;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
 body{margin:0;color:var(--ink);font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -19,8 +20,25 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 #bar nav{display:flex}#bar nav a[aria-current]{color:var(--sun)}
 #bar a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 
-#hero{min-height:100vh;min-height:100svh;padding:clamp(96px,17vh,190px) var(--g) 40px}
-h1{font-size:clamp(35px,6.1vw,104px)}
+#hero{min-height:100vh;min-height:100svh;padding:clamp(84px,12vh,150px) var(--g) 40px}
+h1{--big:clamp(40px,min(12.6vw,21vh),150px);font-size:var(--big)}
+h1>span{display:block;width:max-content;white-space:nowrap}
+.who{margin-left:-.052em}
+.lead,.role{font:300 var(--thin,calc(var(--big)*.28))/1.2 "RideThin","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+.lead{margin-bottom:.1em}.role{margin-top:.42em}
+.wrap .role{width:var(--room);white-space:normal;text-wrap:balance}
+/* reveal: the name rises like the sun behind a ridge, then the thin line is drawn left to right */
+.who i{display:inline-block;font-style:normal}
+.wait .who,.rise .who{clip-path:inset(-12% -2% -14%)}
+.wait .who i{transform:translateY(125%)}.wait .lead,.wait .role,.wait+script+.hint{opacity:0}
+.rise .lead{animation:show .8s .1s both}
+.rise .who i{animation:sunup 1.15s calc(.2s + var(--i)*.05s) cubic-bezier(.16,.9,.24,1) both}
+.rise .role{animation:draw 1.3s 1.15s cubic-bezier(.6,.05,.2,1) both}
+.rise+script+.hint{animation:show .8s 2.2s both}
+@keyframes show{from{opacity:0}}
+@keyframes sunup{0%{transform:translateY(125%);color:#ff8546}45%{color:#ff5d36}100%{transform:none;color:var(--ink)}}
+@keyframes draw{from{clip-path:inset(-20% 100% -20% 0);color:#cd2a3e}to{clip-path:inset(-20% -1% -20% 0);color:var(--ink)}}
+@media(min-width:700px){h1{--big:clamp(56px,min(8.5vw,17vh),165px)}}
 .hint{margin-top:clamp(16px,2.6vh,28px);font-size:clamp(17px,1.5vw,22px)}
 #tip,#card,#panel[hidden]{display:none}
 
@@ -45,6 +63,7 @@ dl div{display:flex;gap:10px}dt{min-width:4em;opacity:.75}
 .ride #hero,.ride #portfolio,.ride #resume,.ride #contact{background:none;position:relative}
 .ride #portfolio,.ride #resume{padding:0}
 .ride #hero,.ride .cartouche{pointer-events:none}
+.ride .hint{position:absolute;left:0;right:0;top:calc(100vh - 62px);top:calc(100svh - 62px);margin:0;text-align:center;color:var(--paper)}
 .ride #works-title,.ride .project,.ride .stops{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ride #works-title{top:0}
 .ride .cartouche{position:sticky;top:76px;margin-left:var(--g);width:max-content;background:var(--paper);padding:16px 20px 13px;border-radius:4px}
@@ -96,4 +115,4 @@ html.open{background:var(--paper);overflow:hidden;scrollbar-gutter:stable}
 }
 @media(orientation:landscape){.camp{max-width:62vw}}
 @media(max-height:480px) and (orientation:landscape){.ride #contact h2{font-size:44px;margin-bottom:10px}#contact ul{margin:8px 0}.info{margin:0}#hero{padding-top:72px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.wait *{transform:none!important;opacity:1!important}*{animation:none!important;transition:none!important}}
