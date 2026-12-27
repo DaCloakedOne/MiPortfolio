@@ -177,7 +177,7 @@ export function buildRange(uniforms, { r0 = 520, r1 = 1000, height = 235, seed =
     fragmentShader: `varying vec3 vN,vP;uniform vec3 uLit,uShade,uSnow,uHaze,uSunDir;uniform float uTop;
       void main(){vec3 n=normalize(vN);if(n.y<0.)n=-n;float d=dot(n,uSunDir)*.5+.5;d=floor(d*5.)/5.+.08;
       vec3 c=mix(uShade,uLit,smoothstep(.25,.85,d));float s=vP.y+sin(vP.x*.05)*7.+sin(vP.z*.07)*6.;
-      c=mix(c,mix(uSnow*.8,uSnow,smoothstep(.3,.7,d)),step(uTop*.56,s));c=mix(uHaze,c,smoothstep(-15.,uTop*.95,vP.y)*.88);
+      c=mix(c,mix(mix(uShade,uSnow,.65),uSnow,smoothstep(.3,.7,d)),step(uTop*.56,s));c=mix(uHaze,c,smoothstep(-15.,uTop*.95,vP.y)*.88);
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
       }` });
@@ -204,34 +204,6 @@ export function buildSky(u) {
     const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 10), cm), a = i / 11 * 6.283 + rnd() * .3; m.position.set(Math.cos(a) * 1050, 240 + rnd() * 210, Math.sin(a) * 1050); m.lookAt(0, m.position.y * .6, 0); m.scale.setScalar(.9 + rnd() * .9); m.renderOrder = -1; clouds.add(m);
   }
   group.add(dome, sun, stars, clouds); group.userData = { sun, stars, clouds, cloudMat: cm }; return group;
-}
-
-/* ---- opening scene: paper ridges in front of the camera ---- */
-// height of the hill the silhouetted rider travels along
-export const trailY = x => -4.6 + Math.sin(x * .105 + .6) * 1.75 + Math.sin(x * .23 + 2) * .75 + Math.sin(x * .051) * 1.2;
-export function buildStage() {
-  const group = new THREE.Group(), rnd = random(11);
-  const sheet = (fy, z, half, top, bottom, step = .5) => {
-    const pos = [], col = [], idx = [], a = C(top), b = C(bottom), n = Math.round(half * 2 / step);
-    for (let i = 0; i <= n; i++) { const x = -half + i * step, y = fy(x); pos.push(x, y, 0, x, y - 11, 0, x, -60, 0); col.push(a.r, a.g, a.b, b.r, b.g, b.b, b.r, b.g, b.b);
-      if (i < n) { const k = i * 3; idx.push(k, k + 1, k + 3, k + 1, k + 4, k + 3, k + 1, k + 2, k + 4, k + 2, k + 5, k + 4); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })); m.position.z = z; group.add(m); return m;
-  };
-  const back = sheet(x => -3.4 + ridge(x * .034 + 8, 2, 4) * 9.5, -72, 110, 0xc9707f, 0xefa59a);
-  const mid = sheet(x => -5 + ridge(x * .045 + 3.2, 9, 4) * 7, -56, 90, 0x97486c, 0xd98088);
-  const trail = sheet(trailY, -40, 70, 0x64305f, 0xa8557a, .25);
-  const near = sheet(x => -6.6 + fbm(x * .11 + 5, 3, 3) * 4.4 + Math.abs(x) * .055, -24, 46, 0x351640, 0x552456, .2);
-  // pines standing on the nearest hill
-  const s = []; const fy = x => -6.6 + fbm(x * .11 + 5, 3, 3) * 4.4 + Math.abs(x) * .055;
-  for (let i = 0; i < 120; i++) {
-    const x = (rnd() * 2 - 1) * 44; if (Math.abs(x) < 3 + rnd() * 7 && rnd() < .8) continue;
-    const h = .9 + rnd() * 2.1, y = fy(x) - .15, w = h * .24;
-    for (let k = 0; k < 3; k++) { const b = y + h * (.12 + k * .25), ww = w * (1 - k * .24); s.push(x - ww, b, .01, x + ww, b, .01, x, b + h * .42, .01); }
-  }
-  const pines = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(s, 3)), new THREE.MeshBasicMaterial({ color: 0x351640, side: THREE.DoubleSide }));
-  near.add(pines);
-  group.userData = { layers: [[back, 26], [mid, 30], [trail, 30], [near, 24]], trail }; return group;
 }
 
 /* ---- camp by the lake ---- */

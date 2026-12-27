@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { clamp, lerp, smooth } from './noise.js';
 import * as W from './world.js';
 import { loadRider } from './rider.js';
+import { buildLanding } from './landing.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,15 +35,16 @@ const camAt = T => lerp(CAM0, CAM1, clamp((T - .6) / (WORKS_END - .6)));
 const boardT = i => .6 + (CAM0 - (boardZ(i) + 16)) / (CAM0 - CAM1) * (WORKS_END - .6);
 
 /* ---- scenes ---- */
-const sky = new THREE.Scene(), world = new THREE.Scene(), stage = new THREE.Scene();
-const cam = new THREE.PerspectiveCamera(42, 1, .3, 900), skyCam = new THREE.PerspectiveCamera(42, 1, 1, 3000), stageCam = new THREE.PerspectiveCamera(42, 1, 1, 200);
+const sky = new THREE.Scene(), world = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(42, 1, .3, 900), skyCam = new THREE.PerspectiveCamera(42, 1, 1, 3000);
 const time = { value: 0 }, col = h => ({ value: new THREE.Color(h) });
 const u = { uTopSky: col(0), uMidSky: col(0), uHaze: col(0), uLit: col(0), uShade: col(0), uSnow: col(0), uSunDir: { value: new THREE.Vector3(0, 1, 0) } };
 const skyThings = W.buildSky(u), range = W.buildRange(u); sky.add(skyThings, range);
 
 // time of day: dawn, morning, noon, late afternoon, night
 const DAY = [
-  { uTopSky: 0xe98f8c, uMidSky: 0xf7bfa4, uHaze: 0xf9d3b8, uLit: 0xe5a09b, uShade: 0xb56d86, uSnow: 0xffece0, sunDisc: 0xe8412a, dir: [.47, .335, -1], sun: 0xffc9a0, sunI: 2.2, amb: 0xffd9cc, gnd: 0x8a5a78, ambI: 1.5, stars: 0, cloud: .55 },
+  // the landing has a flat sky, so the far range and sun stay hidden in the same colour
+  { uTopSky: 0xfddcc8, uMidSky: 0xfddcc8, uHaze: 0xfddcc8, uLit: 0xfddcc8, uShade: 0xfddcc8, uSnow: 0xfddcc8, sunDisc: 0xfddcc8, dir: [.47, .335, -1], sun: 0xffc9a0, sunI: 2.2, amb: 0xffd9cc, gnd: 0x8a5a78, ambI: 1.5, stars: 0, cloud: 0 },
   { uTopSky: 0xf3cfa4, uMidSky: 0xf9e0bb, uHaze: 0xf9e7cd, uLit: 0xe2a396, uShade: 0xa66f8c, uSnow: 0xfff6ee, sunDisc: 0xffa66b, dir: [.46, .3, -.9], sun: 0xffe0b8, sunI: 2.5, amb: 0xf6e4d8, gnd: 0x99727f, ambI: 1.65, stars: 0, cloud: .8 },
   { uTopSky: 0x4fb3c4, uMidSky: 0x9fdad2, uHaze: 0xe6efd9, uLit: 0xd9a08c, uShade: 0x8f6c94, uSnow: 0xffffff, sunDisc: 0xfff3c4, dir: [.62, .52, -.8], sun: 0xfff2d6, sunI: 2.7, amb: 0xdff3f2, gnd: 0xa88a86, ambI: 1.75, stars: 0, cloud: .95 },
   { uTopSky: 0xe9a45f, uMidSky: 0xf6cf98, uHaze: 0xf6dcb4, uLit: 0xe0966c, uShade: 0x8b4f74, uSnow: 0xfff0dc, sunDisc: 0xffe0a0, dir: [.6, .35, -.6], sun: 0xffe3b4, sunI: 2.9, amb: 0xfbe6d6, gnd: 0x9a6a80, ambI: 1.6, stars: 0, cloud: .6 },
@@ -65,7 +67,7 @@ function setDay(t) {
 }
 
 /* ---- build the world ---- */
-const paper = W.buildStage(); stage.add(paper);
+const landing = buildLanding(calm);
 const boards = projects.map((p, i) => { const b = W.buildBoard(p); b.userData.i = i; world.add(b); return b; });
 const stones = stops.map(s => { const g = W.buildStone(s.short, s.year, s.kind); world.add(g); return g; });
 const stopU = W.STOPS.map(W.roadU), ringGeo = new THREE.CircleGeometry(1.5, 40).rotateX(-Math.PI / 2), dotGeo = new THREE.CircleGeometry(.95, 40).rotateX(-Math.PI / 2);
@@ -74,9 +76,9 @@ const trail = W.buildTrail(stopU[0]), camp = W.buildCamp(), gantry = W.buildGant
 world.add(W.buildTerrain(), W.buildWater(time), W.buildRoad(), trail, camp, gantry, W.buildPlants(W.STOPS.map(p => ({ x: p.x, z: p.z, r: 13 })).concat({ x: W.CAMP.x + 2, z: W.CAMP.z, r: 17 })));
 const pm = new THREE.PMREMGenerator(renderer); world.environment = pm.fromScene(new RoomEnvironment(), .04).texture; world.environmentIntensity = .55;
 
-let rider, shade;
+let rider;
 loadRider('assets/ride/rider.glb', calm).then(([a, b]) => {
-  rider = a; shade = b; rider.pos.set(-1.4, .06, CAM0 + 6); world.add(rider.root); stage.add(shade.root); shade.root.scale.setScalar(2.3);
+  rider = a; rider.pos.set(-1.4, .06, CAM0 + 6); world.add(rider.root); landing.setRider(b);
 }).catch(e => console.warn('The rider could not be loaded', e));
 
 // billboards repaint once the font and their thumbnails arrive
@@ -101,7 +103,7 @@ function layout() {
   projects.forEach((p, i) => p.el.style.top = (boardT(i) - ROAD_IN) * U + 'px');
   if (keep !== null) scrollTo({ top: keep * U, behavior: 'instant' });
   renderer.setPixelRatio(ratio); renderer.setSize(w, h, false);
-  for (const c of [cam, skyCam, stageCam]) { c.aspect = w / h; c.updateProjectionMatrix(); }
+  for (const c of [cam, skyCam]) { c.aspect = w / h; c.updateProjectionMatrix(); }
   const bx = tall ? 4.7 : 7.9, bs = tall ? .62 : 1;
   boards.forEach((b, i) => { const side = i % 2 ? 1 : -1; b.position.set(side * bx, 0, boardZ(i)); b.rotation.y = -side * (tall ? .22 : .36); b.scale.setScalar(bs); });
   topUp.set(tall ? 1 : 0, 0, tall ? 0 : -1); stoneSize = tall ? 3.7 : 2.7; riderSize = tall ? 3.8 : 3.1;
@@ -277,15 +279,9 @@ function frame() {
   cam.updateMatrixWorld(); skyCam.quaternion.copy(cam.quaternion); skyThings.userData.sun.quaternion.copy(cam.quaternion);
 
   // opening ridges fold away as you start to move
-  const showStage = T < 1.12; stage.visible = showStage;
+  const showStage = T < 1.12;
   if (showStage) {
-    paper.userData.layers.forEach(([m, drop], i) => { const k = smooth(.08 + (3 - i) * .06, .78 + (3 - i) * .08, T); m.position.y = -drop * k * k; m.scale.setScalar(1 + k * .25); });
-    stageCam.position.y = 1.5; stageCam.position.x = calm ? 0 : mouse.x * .35; skyCam.rotateX(.125 * (1 - a));
-    if (shade) {
-      const span = Math.min(34, 40 * TAN * vw / vh + 3), x = calm ? span * .35 : ((t * 2.3 + T * 14 + span * 1.25) % (span * 2)) - span, L = paper.userData.trail, k = L.scale.x;
-      const y = W.trailY(x / k), sl = (W.trailY(x / k + .6) - W.trailY(x / k - .6)) / 1.2; shade.pos.set(x, y * k + L.position.y - .05, -39.6);
-      shade.update(dt, Math.PI / 2, calm ? 0 : 6); shade.root.rotation.x = -Math.atan(sl); shade.root.rotation.z = 0;
-    }
+    landing.update(t, dt, T, mouse.x, vw / vh); skyCam.rotateX(.125 * (1 - a));
   }
 
   // light follows the action
@@ -316,10 +312,10 @@ function frame() {
   $('.cartouche').style.visibility = c > .12 ? 'hidden' : '';
   const cur = T < 1 ? -1 : T < WORKS_END + .6 ? 0 : T < LEAVE + .6 ? 1 : 2; if (cur !== frame.cur) { frame.cur = cur; navs.forEach((n, i) => i === cur ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')); }
 
-  // draw: sky, then world, then the paper ridges
+  // draw: sky, then world, then the landing in front
   renderer.clear(); renderer.render(sky, skyCam);
   if (T > .1) { renderer.clearDepth(); renderer.render(world, cam); }
-  if (showStage) { renderer.clearDepth(); renderer.render(stage, stageCam); }
+  if (showStage) { renderer.clearDepth(); renderer.render(landing.scene, landing.cam); }
 
   // step the resolution down on slower machines
   if (++frames > 30 && !root.dataset.quality) { slow = slow * .95 + (dt > .03 ? .05 : 0); if (slow > .6 && ratio > .75) { ratio = Math.max(.75, ratio - .5); slow = 0; frames = -30; renderer.setPixelRatio(ratio); renderer.setSize(vw, vh, false); } }

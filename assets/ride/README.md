@@ -9,6 +9,7 @@ To try it locally, run `python3 -m http.server` in the repository root and open 
 | Milestones in Mi Journey | the `<li data-short=...>` items in `index.html`. Positions on the road are `STOP_Z` in `js/world.js`, one number per milestone |
 | Project images | `SETS` in `tools/build-ride-images.py`, run it, then set `data-images` on the project |
 | Panels, type, buttons | `ride.css` |
+| Landing mountains, trees, birds | `js/landing.js` |
 | Landscape, road, billboards | `js/world.js` |
 | Camera, scrolling, time of day | `js/main.js` |
 

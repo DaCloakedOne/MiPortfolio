@@ -1,9 +1,9 @@
 @font-face{font-family:"Ride";src:local("Helvetica Neue"),local("HelveticaNeue"),local("Helvetica"),url(fonts/heros-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Ride";src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Helvetica Bold"),local("Helvetica-Bold"),url(fonts/heros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:light;--ink:#2a1230;--paper:#fff6ec;--sun:#e8412a;--stone:#f5c02c;--g:clamp(16px,3.2vw,52px);
+:root{color-scheme:light;--ink:#2a1029;--paper:#fff6ec;--sun:#e8412a;--stone:#f5c02c;--g:clamp(16px,3.2vw,52px);
   --font:"Ride","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{background:#f3b7a4;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+html{background:#fddcc8;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
 body{margin:0;color:var(--ink);font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{letter-spacing:-.035em;line-height:1;text-wrap:balance}

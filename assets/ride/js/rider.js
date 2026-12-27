@@ -41,7 +41,7 @@ export async function loadRider(url, calm) {
   const gltf = await new GLTFLoader().loadAsync(url);
   // a second copy, painted flat, for the silhouette on the opening mountains
   const dark = clone(gltf.scene), flat = c => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide });
-  const body = flat(0x2a1230), dust = new THREE.MeshBasicMaterial({ color: 0xf6c9b4, transparent: true, opacity: .55 }), lamp = flat(0xffe9b0), scarf = flat(0xfff0e0);
+  const body = flat(0x2a1029), dust = new THREE.MeshBasicMaterial({ color: 0xffb187, transparent: true, opacity: .6 }), lamp = flat(0xffe9b0), scarf = flat(0xffede0);
   dark.traverse(o => { if (o.isMesh) { const n = o.name; o.material = /smoke/i.test(n) ? dust : /headlamp/i.test(n) ? lamp : /scarf/i.test(n) ? scarf : body; } });
   return [new Rider(gltf.scene, gltf.animations, calm), new Rider(dark, gltf.animations, calm)];
 }
